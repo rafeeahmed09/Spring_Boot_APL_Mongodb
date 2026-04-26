@@ -5,27 +5,34 @@ import com.edigest.spring.Entity.Signup_Entity;
 import com.edigest.spring.Service.Controller_call_Service_Signup;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/Singup")
+@RequestMapping({"/signup", "/Singup"})
 public class SignupController {
 
       @Autowired
     private Controller_call_Service_Signup Signup;
 
      @GetMapping
-     public List<Signup_Entity> getall(){
-         return Signup.getAll();
+     public ResponseEntity<List<Signup_Entity>> getall(){
+         List<Signup_Entity> all = Signup.getAll();
+         return new ResponseEntity<>(all, HttpStatus.OK);
      }
 
 
      @PostMapping
-     public boolean create(@RequestBody Signup_Entity signup){
-          Signup.saveEntry(signup);
-          return true;
+     public ResponseEntity<Signup_Entity> create(@RequestBody Signup_Entity signup){
+         try{
+             Signup.saveEntry(signup);
+             return new ResponseEntity<>(signup, HttpStatus.CREATED);
+         }catch (Exception e){
+             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+         }
      }
 
       @GetMapping("id/{myId}")

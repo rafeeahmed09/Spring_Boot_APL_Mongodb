@@ -4,7 +4,7 @@ import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document(collation = "Signup_Entries")
+@Document(collection = "signup_entries")
 public class Signup_Entity {
     @Id
     private ObjectId id;
@@ -13,14 +13,13 @@ public class Signup_Entity {
     private String email;
     private String password;
 
-    public Signup_Entity(ObjectId id, String firstName, String email, String lastName, String password) {
-        this.id = id;
-        this.firstName = firstName;
-        this.email = email;
-        this.lastName = lastName;
-        this.password = password;
+    public ObjectId getId() {
+        return id;
     }
 
+    public void setId(ObjectId id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -28,14 +27,6 @@ public class Signup_Entity {
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
-    }
-
-    public ObjectId getId() {
-        return id;
-    }
-
-    public void setId(ObjectId id) {
-        this.id = id;
     }
 
     public String getLastName() {
